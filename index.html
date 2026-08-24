@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIT REVIEW 4 - People, Relationships & Conditionals</title>
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      
+      --accent-orange: #f97316;
+      --accent-blue: #0284c7;
+      --accent-purple: #9333ea;
+      --accent-gold: #eab308;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-pink: #ec4899;
+
+      --border-radius: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* HEADER & NAVIGATION */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #334155;
+      padding: 12px 24px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--accent-orange);
+    }
+
+    .badge-unit {
+      background: var(--accent-orange);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-box span {
+      color: var(--accent-gold);
+    }
+
+    .audio-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid #334155;
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .audio-toggle-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    /* PROGRESS BAR */
+    .progress-container {
+      width: 100%;
+      background: #1e293b;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-orange), var(--accent-purple), var(--accent-blue));
+      transition: width 0.4s ease;
+    }
+
+    /* NAV MENU PIPES */
+    nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 8px;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      background: var(--bg-card);
+      border: 1px solid #334155;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      color: #fff;
+      background: #334155;
+      border-color: var(--accent-orange);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    .section-block {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .section-block.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TYPOGRAPHY & CARDS */
+    h1, h2, h3 {
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #fff, var(--text-muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid #334155;
+      border-radius: var(--border-radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-orange), #ea580c);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.6);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, var(--accent-blue), #0284c7);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+    }
+    .btn-blue:hover { transform: translateY(-2px); }
+
+    .btn-purple {
+      background: linear-gradient(135deg, var(--accent-purple), #7e22ce);
+      color: #fff;
+    }
+    .btn-purple:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: #334155;
+      color: var(--text-main);
+    }
+    .btn-secondary:hover { background: #475569; }
+
+    .btn-speech {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-speech:hover { background: rgba(255,255,255,0.2); }
+
+    /* SECT 1: INTRO */
+    .hero-card {
+      text-align: center;
+      padding: 48px 24px;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+      border: 1px solid #334155;
+      border-radius: 24px;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent-orange);
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      color: #38bdf8;
+      margin-bottom: 24px;
+    }
+
+    .hero-illustration {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 24px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 32px 0;
+      text-align: left;
+    }
+
+    .overview-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid #334155;
+      padding: 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .overview-icon {
+      font-size: 1.8rem;
+    }
+
+    /* VOCAB GRID PRESENTATION */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      background: var(--bg-card);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .vocab-card:hover {
+      border-color: var(--accent-orange);
+      transform: translateY(-3px);
+    }
+
+    .vocab-word {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .vocab-vn {
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    .vocab-def {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .vocab-ex {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-left: 2px solid var(--accent-orange);
+      padding-left: 8px;
+    }
+
+    /* MATCHING EXERCISE */
+    .matching-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media(max-width: 768px) {
+      .matching-container { grid-template-columns: 1fr; }
+    }
+
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-item {
+      background: rgba(255,255,255,0.03);
+      border: 2px solid #334155;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .match-item.selected {
+      border-color: var(--accent-gold);
+      background: rgba(234, 179, 8, 0.15);
+    }
+
+    .match-item.correct {
+      border-color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.2);
+      pointer-events: none;
+    }
+
+    .match-item.incorrect {
+      border-color: var(--accent-red);
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    /* QUIZ & MULTIPLE CHOICE */
+    .quiz-card {
+      margin-bottom: 20px;
+    }
+
+    .quiz-question {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: rgba(255,255,255,0.05);
+      border: 2px solid #334155;
+      padding: 12px;
+      border-radius: 10px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .option-btn:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--text-muted);
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: var(--accent-green) !important;
+      color: #fff;
+    }
+
+    .option-btn.incorrect {
+      background: rgba(239, 68, 68, 0.2) !important;
+      border-color: var(--accent-red) !important;
+      color: #fff;
+    }
+
+    .feedback-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .feedback-msg.show { display: block; }
+    .feedback-msg.success { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .feedback-msg.error { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+    /* EXTREME ADJECTIVES SCENE */
+    .character-scene {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      background: #0f172a;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #334155;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .char-box {
+      text-align: center;
+    }
+
+    .char-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 8px;
+      border: 3px solid #334155;
+    }
+
+    .char-name {
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .text-fill-paragraph {
+      line-height: 2;
+      font-size: 1.05rem;
+    }
+
+    .gap-input {
+      background: #0f172a;
+      border: 2px solid #334155;
+      color: var(--accent-gold);
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      width: 140px;
+      font-size: 0.95rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .gap-input:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+    }
+    .gap-input.correct { border-color: var(--accent-green); background: rgba(16,185,129,0.1); }
+    .gap-input.incorrect { border-color: var(--accent-red); background: rgba(239,68,68,0.1); }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(255,255,255,0.03);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #334155;
+    }
+
+    .word-chip {
+      background: #334155;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    /* GRAMMAR PRESENTATION TIMELINE & COMPARISON */
+    .rule-box {
+      background: rgba(2, 132, 199, 0.1);
+      border-left: 4px solid var(--accent-blue);
+      padding: 16px;
+      border-radius: 0 12px 12px 0;
+      margin: 16px 0;
+    }
+
+    .rule-box-purple {
+      background: rgba(147, 51, 234, 0.1);
+      border-left: 4px solid var(--accent-purple);
+      padding: 16px;
+      border-radius: 0 12px 12px 0;
+      margin: 16px 0;
+    }
+
+    .formula {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+    .formula span.if-clause { color: #38bdf8; }
+    .formula span.main-clause { color: var(--accent-orange); }
+
+    /* JEOPARDY MIXED REVIEW GAME */
+    .jeopardy-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    @media(max-width: 600px) {
+      .jeopardy-board { grid-template-columns: 1fr 1fr; }
+    }
+
+    .j-cat {
+      background: #334155;
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      color: var(--accent-gold);
+    }
+
+    .j-card {
+      background: var(--bg-card);
+      border: 2px solid #334155;
+      border-radius: 10px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent-orange);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .j-card:hover {
+      transform: scale(1.05);
+      border-color: var(--accent-orange);
+    }
+
+    .j-card.completed {
+      opacity: 0.3;
+      pointer-events: none;
+      background: #0f172a;
+    }
+
+    /* CERTIFICATE */
+    .cert-frame {
+      background: #fff;
+      color: #0f172a;
+      border: 12px double #b45309;
+      border-radius: 16px;
+      padding: 40px 24px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    }
+
+    .cert-title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #b45309;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .cert-name {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0284c7;
+      border-bottom: 2px solid #0284c7;
+      display: inline-block;
+      padding: 0 20px 4px;
+      margin: 16px 0;
+    }
+
+    .cert-details {
+      font-size: 1rem;
+      margin: 16px 0;
+      color: #475569;
+    }
+
+    .cert-footer {
+      margin-top: 32px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+    }
+
+    .cert-seal {
+      width: 70px;
+      height: 70px;
+      background: #b45309;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #090d16;
+      border-top: 1px solid #334155;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    footer strong {
+      color: var(--text-main);
+    }
+
+    /* SKILLS CHECK RATING */
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    .skills-table th, .skills-table td {
+      padding: 12px;
+      border-bottom: 1px solid #334155;
+      text-align: left;
+    }
+    .skills-table th { background: rgba(255,255,255,0.05); }
+
+    /* DIALOGUE INTERVIEW */
+    .dialogue-line {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      align-items: flex-start;
+    }
+    .speaker-tag {
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      min-width: 60px;
+      text-align: center;
+    }
+    .speaker-erin { background: var(--accent-blue); color: #fff; }
+    .speaker-matt { background: var(--accent-purple); color: #fff; }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        👥 <span>UNIT REVIEW 4</span>
+        <span class="badge-unit">A2–B1</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-box">⭐ Score: <span id="nav-score">0</span></div>
+        <button class="audio-toggle-btn" onclick="toggleAudio()"><span id="audio-icon">🔊</span> Audio</button>
+      </div>
+    </div>
+    <div class="progress-container">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <nav id="main-nav">
+      <button class="nav-btn active" onclick="navTo('sec-intro')">1. Start</button>
+      <button class="nav-btn" onclick="navTo('sec-warmup')">2. Warm-up</button>
+      <button class="nav-btn" onclick="navTo('sec-vocab1')">3. Relationships</button>
+      <button class="nav-btn" onclick="navTo('sec-vocab-match')">4. Vocab Practice</button>
+      <button class="nav-btn" onclick="navTo('sec-extreme')">5. Extreme Adj</button>
+      <button class="nav-btn" onclick="navTo('sec-picture')">6. Pic Description</button>
+      <button class="nav-btn" onclick="navTo('sec-grammar1')">7. First Conditional</button>
+      <button class="nav-btn" onclick="navTo('sec-club')">8. VIP Club Rules</button>
+      <button class="nav-btn" onclick="navTo('sec-grammar2')">9. Second Conditional</button>
+      <button class="nav-btn" onclick="navTo('sec-interview')">10. Dialogue</button>
+      <button class="nav-btn" onclick="navTo('sec-game')">11. Review Game</button>
+      <button class="nav-btn" onclick="navTo('sec-skills')">12. Skills Check</button>
+      <button class="nav-btn" onclick="navTo('sec-assessment')">13. Final Test</button>
+      <button class="nav-btn" onclick="navTo('sec-summary')">14. Cheat Sheet</button>
+      <button class="nav-btn" onclick="navTo('sec-certificate')">15. Certificate</button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main>
+
+    <!-- SECTION 1: INTRO -->
+    <section id="sec-intro" class="section-block active">
+      <div class="hero-card">
+        <div class="hero-title">UNIT REVIEW 4</div>
+        <div class="hero-subtitle">People, Relationships & Conditionals</div>
+        <p style="font-size: 1.2rem; color: var(--accent-gold); margin-bottom: 24px;">“Let’s review what you know!”</p>
+        
+        <!-- SVG TEEN ILLUSTRATION -->
+        <div class="hero-illustration">
+          <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="240" rx="20" fill="#1e293b"/>
+            <!-- Teen 1 -->
+            <circle cx="100" cy="90" r="35" fill="#f97316"/>
+            <path d="M70 170 C70 130, 130 130, 130 170 Z" fill="#f97316"/>
+            <!-- Teen 2 -->
+            <circle cx="200" cy="80" r="40" fill="#0284c7"/>
+            <path d="M160 170 C160 120, 240 120, 240 170 Z" fill="#0284c7"/>
+            <!-- Teen 3 -->
+            <circle cx="300" cy="90" r="35" fill="#9333ea"/>
+            <path d="M270 170 C270 130, 330 130, 330 170 Z" fill="#9333ea"/>
+            <text x="200" y="210" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">Friends VIP Club</text>
+          </svg>
+        </div>
+
+        <div class="overview-grid">
+          <div class="overview-item"><span class="overview-icon">👥</span> Review relationship vocabulary</div>
+          <div class="overview-item"><span class="overview-icon">🤩</span> Practise extreme adjectives</div>
+          <div class="overview-item"><span class="overview-icon">🔵</span> Master the First Conditional</div>
+          <div class="overview-item"><span class="overview-icon">🟣</span> Master the Second Conditional</div>
+        </div>
+
+        <button class="btn btn-primary" onclick="navTo('sec-warmup')" style="font-size: 1.2rem; padding: 14px 36px;">
+          🚀 START REVIEW
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WARM-UP -->
+    <section id="sec-warmup" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">1. WARM-UP – “WHO IS WHO?”</h2>
+        <p class="section-desc">Activate your knowledge of relationship vocabulary!</p>
+      </div>
+      <div id="warmup-container"></div>
+    </section>
+
+    <!-- SECTION 3: VOCABULARY PRESENTATION -->
+    <section id="sec-vocab1" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">2. VOCABULARY – People & Relationships</h2>
+        <p class="section-desc">Study the key terms and listen to their pronunciation.</p>
+      </div>
+
+      <h3 style="color: var(--accent-orange); margin: 16px 0 12px;">✅ Positive / Familiar Relationships</h3>
+      <div class="vocab-grid" id="vocab-positive-grid"></div>
+
+      <h3 style="color: var(--accent-gold); margin: 24px 0 12px;">👥 Other Relationships</h3>
+      <div class="vocab-grid" id="vocab-other-grid"></div>
+
+      <div style="text-align: center; margin-top: 32px;">
+        <button class="btn btn-primary" onclick="navTo('sec-vocab-match')">Next: Vocabulary Practice ➡️</button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VOCAB PRACTICE MATCHING -->
+    <section id="sec-vocab-match" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">3. VOCABULARY PRACTICE – Matching (Textbook Ex 1)</h2>
+        <p class="section-desc">Match the definitions to the correct relationship term on the VIP Friends notice.</p>
+      </div>
+
+      <div class="card">
+        <div class="matching-container">
+          <div>
+            <h3 style="margin-bottom: 12px; color: var(--accent-gold);">Definitions</h3>
+            <div class="match-list" id="match-defs"></div>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 12px; color: var(--accent-orange);">Relationships</h3>
+            <div class="match-list" id="match-terms"></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: space-between; align-items: center;">
+          <button class="btn btn-secondary" onclick="resetMatching()">🔄 Try Again</button>
+          <div id="matching-score-display" style="font-weight: bold; color: var(--accent-gold);">Matched: 0 / 12</div>
+          <button class="btn btn-primary" onclick="navTo('sec-vocab-challenge')">Next Challenge ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOCAB SITUATION CHALLENGE -->
+    <section id="sec-vocab-challenge" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">3B. SITUATION CHALLENGE & SPEAKING</h2>
+        <p class="section-desc">Apply your knowledge to contextual scenarios & personal speaking!</p>
+      </div>
+      <div id="situation-quiz-container"></div>
+
+      <div class="card" style="margin-top: 32px; text-align: center; border-color: var(--accent-purple);">
+        <h3 style="color: var(--accent-purple); margin-bottom: 12px;">🎙️ Speaking Challenge: "Describe Your Friends"</h3>
+        <p style="margin-bottom: 16px;">Pick a prompt and talk for 20-30 seconds!</p>
+        <div id="speaking-prompt-box" style="font-size: 1.3rem; font-weight: 800; color: var(--accent-gold); min-height: 60px; display: flex; align-items: center; justify-content: center;">
+          Click button below to get a prompt!
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center; margin: 16px 0;">
+          <button class="btn btn-purple" onclick="generateSpeakingPrompt()">🎲 New Prompt</button>
+          <button class="btn btn-secondary" onclick="startSpeakingTimer()">⏱️ Start 30s Timer (<span id="speak-timer">30</span>s)</button>
+          <button class="btn btn-speech" onclick="speakPromptModelAnswer()">🔊 Model Answer</button>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn btn-primary" onclick="navTo('sec-extreme')">Next: Extreme Adjectives ➡️</button>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EXTREME ADJECTIVES -->
+    <section id="sec-extreme" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">4. EXTREME ADJECTIVES</h2>
+        <p class="section-desc">Learn adjectives that mean "very + standard adjective".</p>
+      </div>
+
+      <div class="vocab-grid" id="extreme-adj-grid"></div>
+
+      <div class="card" style="margin-top: 32px;">
+        <h3 style="color: var(--accent-gold); margin-bottom: 16px;">⚡ Quick Context Quiz</h3>
+        <div id="extreme-quiz-container"></div>
+      </div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn btn-primary" onclick="navTo('sec-picture')">Next: Picture Description Ex 2 ➡️</button>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PICTURE DESCRIPTION (EX 2) -->
+    <section id="sec-picture" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">5. PICTURE DESCRIPTION (Textbook Ex 2)</h2>
+        <p class="section-desc">Complete the adjectives in the description of Harry, Farah, Eric, and Amy.</p>
+      </div>
+
+      <div class="card">
+        <!-- SVG CHARACTERS -->
+        <div class="character-scene">
+          <div class="char-box">
+            <div class="char-avatar" style="background: #0284c7;">👦</div>
+            <div class="char-name">Harry</div>
+          </div>
+          <div class="char-box">
+            <div class="char-avatar" style="background: #ec4899;">👧</div>
+            <div class="char-name">Farah</div>
+          </div>
+          <div class="char-box">
+            <div class="char-avatar" style="background: #f97316;">👨</div>
+            <div class="char-name">Eric</div>
+          </div>
+          <div class="char-box">
+            <div class="char-avatar" style="background: #9333ea;">👩</div>
+            <div class="char-name">Amy</div>
+          </div>
+        </div>
+
+        <div class="word-bank">
+          <span style="font-weight: bold; width: 100%; color: var(--accent-gold);">Word Bank:</span>
+          <span class="word-chip" onclick="copyChip(this)">huge</span>
+          <span class="word-chip" onclick="copyChip(this)">adult</span>
+          <span class="word-chip" onclick="copyChip(this)">terrified</span>
+          <span class="word-chip" onclick="copyChip(this)">furious</span>
+          <span class="word-chip" onclick="copyChip(this)">fascinating</span>
+          <span class="word-chip" onclick="copyChip(this)">exhausted</span>
+          <span class="word-chip" onclick="copyChip(this)">shocked</span>
+          <span class="word-chip" onclick="copyChip(this)">awful</span>
+          <span class="word-chip" onclick="copyChip(this)">amazing</span>
+          <span class="word-chip" onclick="copyChip(this)">unusual</span>
+        </div>
+
+        <div class="text-fill-paragraph">
+          Harry's (1) <input type="text" class="gap-input" data-ans="huge" placeholder="h_______e"> and although he's only 16, he looks (2) <input type="text" class="gap-input" data-ans="adult" placeholder="a_______t">.
+          He's (3) <input type="text" class="gap-input" data-ans="terrified" placeholder="t_______d"> of Farah. She gets (4) <input type="text" class="gap-input" data-ans="furious" placeholder="f_______s">, and her face goes bright red when he doesn't show enough interest in her (5) <input type="text" class="gap-input" data-ans="fascinating" placeholder="f_______g"> stories. Eric's always (6) <input type="text" class="gap-input" data-ans="exhausted" placeholder="e_______d"> from laughing so much at his own jokes and is (7) <input type="text" class="gap-input" data-ans="shocked" placeholder="s_______d"> when we tell him how (8) <input type="text" class="gap-input" data-ans="awful" placeholder="a_______l"> they are. (They really are terrible!) And Amy's got (9) <input type="text" class="gap-input" data-ans="amazing" placeholder="a_______g"> white teeth and she always has the most (10) <input type="text" class="gap-input" data-ans="unusual" placeholder="u_______e"> hairstyles. They're my best friends, and I love them!
+        </div>
+
+        <div style="margin-top: 24px; display: flex; gap: 12px; align-items: center;">
+          <button class="btn btn-primary" onclick="checkEx2Gaps()">Check Answers (/10)</button>
+          <span id="ex2-feedback" style="font-weight: bold; color: var(--accent-gold);"></span>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn btn-primary" onclick="navTo('sec-grammar1')">Next: First Conditional ➡️</button>
+      </div>
+    </section>
+
+    <!-- SECTION 7: FIRST CONDITIONAL -->
+    <section id="sec-grammar1" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">6. GRAMMAR – First Conditional with IF / UNLESS</h2>
+        <p class="section-desc">Used for real and possible situations in the present or future.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--accent-blue);">📘 First Conditional Structure</h3>
+        <div class="rule-box">
+          <div class="formula">
+            <span class="if-clause">If + Present Simple</span>, <span class="main-clause">will / won't + base verb</span>
+          </div>
+          <p style="margin-top: 8px;">Example: <em>If I become a member, I will help the club.</em></p>
+        </div>
+
+        <h3 style="color: var(--accent-orange); margin-top: 24px;">⚡ UNLESS = If ... not</h3>
+        <div class="rule-box" style="border-left-color: var(--accent-orange); background: rgba(249, 115, 22, 0.1);">
+          <p><strong>Unless I break the rules</strong> = <em>If I do not break the rules...</em></p>
+          <p>Example: <em>Unless I break the club rules, I will be a club member.</em></p>
+        </div>
+
+        <!-- VISUAL TIMELINE -->
+        <div style="background: #0f172a; padding: 20px; border-radius: 12px; text-align: center; margin-top: 20px;">
+          <span style="color: #38bdf8; font-weight: bold;">NOW (Possible Condition)</span> ➡️ ➡️ ➡️ <span style="color: var(--accent-green); font-weight: bold;">FUTURE (Real Result)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--accent-gold); margin-bottom: 16px;">✏️ Controlled Practice</h3>
+        <div id="g1-practice-container"></div>
+      </div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn btn-primary" onclick="navTo('sec-club')">Next: VIP Club Rules Ex 3 ➡️</button>
+      </div>
+    </section>
+
+    <!-- SECTION 8: VIP CLUB RULES (EX 3) -->
+    <section id="sec-club" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">7. VIP FRIENDS CLUB RULES (Textbook Ex 3)</h2>
+        <p class="section-desc">Complete the club rules with the first conditional form of the verbs to unlock your membership badge!</p>
+      </div>
+
+      <div class="card" style="border-color: var(--accent-blue);">
+        <div style="text-align: center; margin-bottom: 20px;">
+          <span style="font-size: 2.5rem;">📜</span>
+          <h3 style="font-size: 1.8rem; color: var(--accent-blue);">VIP FRIENDS CLUB RULES</h3>
+        </div>
+
+        <div style="font-size: 1.1rem; line-height: 2.2;">
+          <p>1. If I (1) <input type="text" class="gap-input" id="ex3-1" placeholder="become"> (become) a member, I (2) <input type="text" class="gap-input" id="ex3-2" placeholder="won't repeat" style="width: 170px;"> (not repeat) what I hear in the club.</p>
+          <p>2. I (3) <input type="text" class="gap-input" id="ex3-3" placeholder="won't bring" style="width: 170px;"> (not bring) a friend if another member (4) <input type="text" class="gap-input" id="ex3-4" placeholder="doesn't want" style="width: 170px;"> (not want) them in the club.</p>
+          <p>3. Unless I (5) <input type="text" class="gap-input" id="ex3-5" placeholder="break"> (break) the club rules, I (6) <input type="text" class="gap-input" id="ex3-6" placeholder="will be"> (be) a club member for the rest of my life.</p>
+          <p>4. Members always help each other.</p>
+        </div>
+
+        <div style="margin-top: 24px; text-align: center;">
+          <button class="btn btn-blue" onclick="checkEx3Rules()">🔓 Unlock VIP Membership Badge</button>
+          <div id="ex3-badge-result" style="margin-top: 16px; font-weight: 800; font-size: 1.3rem;"></div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn btn-primary" onclick="navTo('sec-grammar2')">Next: Second Conditional ➡️</button>
+      </div>
+    </section>
+
+    <!-- SECTION 9: SECOND CONDITIONAL -->
+    <section id="sec-grammar2" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">8. GRAMMAR – Second Conditional</h2>
+        <p class="section-desc">Used for imaginary, unlikely or hypothetical situations.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--accent-purple);">🔮 Second Conditional Structure</h3>
+        <div class="rule-box-purple">
+          <div class="formula">
+            <span style="color: var(--accent-pink);">If + Past Simple</span>, <span style="color: var(--accent-purple);">would / wouldn't + base verb</span>
+          </div>
+          <p style="margin-top: 8px;">Example: <em>If I had more free time, I would join the club.</em></p>
+        </div>
+
+        <h3 style="color: var(--accent-gold); margin-top: 24px;">⚖️ Comparison: 1st vs 2nd Conditional</h3>
+        <table class="skills-table" style="margin-top: 12px;">
+          <thead>
+            <tr>
+              <th>Conditional</th>
+              <th>Meaning</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color: var(--accent-blue); font-weight: bold;">First Conditional</td>
+              <td>Real / Possible future</td>
+              <td><em>If I have time, I will help you.</em></td>
+            </tr>
+            <tr>
+              <td style="color: var(--accent-purple); font-weight: bold;">Second Conditional</td>
+              <td>Imaginary / Unlikely present or future</td>
+              <td><em>If I had time, I would help you.</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--accent-gold); margin-bottom: 16px;">✏️ Controlled Practice & Unscramble</h3>
+        <div id="g2-practice-container"></div>
+      </div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn btn-primary" onclick="navTo('sec-interview')">Next: Dialogue Interview Ex 4 ➡️</button>
+      </div>
+    </section>
+
+    <!-- SECTION 10: TEXTBOOK INTERVIEW (EX 4) -->
+    <section id="sec-interview" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">9. DIALOGUE INTERVIEW (Textbook Ex 4)</h2>
+        <p class="section-desc">Choose the correct options to complete Erin and Matt's interview.</p>
+      </div>
+
+      <div class="card">
+        <div id="dialogue-container"></div>
+
+        <div style="margin-top: 20px; text-align: center;">
+          <button class="btn btn-purple" onclick="checkEx4Dialogue()">Check Dialogue Answers (/16)</button>
+          <div id="ex4-feedback" style="margin-top: 12px; font-weight: bold; color: var(--accent-gold);"></div>
+        </div>
+      </div>
+
+      <div class="card" style="text-align: center; border-color: var(--accent-gold);">
+        <h3 style="color: var(--accent-gold); margin-bottom: 12px;">🗣️ "WHAT WOULD YOU DO?" Speaking Game</h3>
+        <p style="margin-bottom: 16px;">Answer hypothetical questions using Second Conditional!</p>
+        <div id="what-would-box" style="font-size: 1.25rem; font-weight: bold; color: #38bdf8; min-height: 60px; display: flex; align-items: center; justify-content: center;">
+          Click below to generate a hypothetical situation!
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center; margin-top: 16px;">
+          <button class="btn btn-primary" onclick="nextWhatWouldQuestion()">🎲 Random Situation</button>
+          <button class="btn btn-speech" onclick="speakWhatWouldModel()">🔊 Model Answer</button>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn btn-primary" onclick="navTo('sec-game')">Next: Review Game ➡️</button>
+      </div>
+    </section>
+
+    <!-- SECTION 11: REVIEW GAME -->
+    <section id="sec-game" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">10. MIXED REVIEW GAME – VIP FRIENDS CLUB</h2>
+        <p class="section-desc">Choose cards, answer questions, and earn points for your team!</p>
+      </div>
+
+      <div class="card">
+        <div class="jeopardy-board" id="j-board"></div>
+        <div id="j-question-modal" style="display: none; background: rgba(0,0,0,0.8); position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px;">
+          <div class="card" style="max-width: 600px; width: 100%; text-align: center;" id="j-modal-content"></div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn btn-primary" onclick="navTo('sec-skills')">Next: Skills Check ➡️</button>
+      </div>
+    </section>
+
+    <!-- SECTION 12: SKILLS CHECK -->
+    <section id="sec-skills" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">11. SKILLS CHECK</h2>
+        <p class="section-desc">Self-assess your English capabilities for Unit 4.</p>
+      </div>
+
+      <div class="card">
+        <table class="skills-table">
+          <thead>
+            <tr>
+              <th>I can...</th>
+              <th>✓✓✓ No problem!</th>
+              <th>✓✓ Need a bit of help</th>
+              <th>✓ Need a lot of help</th>
+            </tr>
+          </thead>
+          <tbody id="skills-check-tbody"></tbody>
+        </table>
+
+        <div style="margin-top: 24px; text-align: center;">
+          <button class="btn btn-primary" onclick="evaluateSkillsProfile()">Generate Skills Profile</button>
+          <div id="skills-profile-output" style="margin-top: 16px; font-weight: bold;"></div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn btn-primary" onclick="navTo('sec-assessment')">Next: Final Assessment ➡️</button>
+      </div>
+    </section>
+
+    <!-- SECTION 13: FINAL ASSESSMENT -->
+    <section id="sec-assessment" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">12. FINAL ASSESSMENT (20 Questions)</h2>
+        <p class="section-desc">Test your overall mastery of Unit 4 content!</p>
+      </div>
+
+      <div id="assessment-container"></div>
+
+      <div style="text-align: center; margin-top: 32px;">
+        <button class="btn btn-primary" onclick="submitFinalAssessment()" style="font-size: 1.2rem; padding: 14px 36px;">Submit Final Test 🏆</button>
+        <div id="assessment-results" style="margin-top: 24px;"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 14: CHEAT SHEET -->
+    <section id="sec-summary" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">13. UNIT REVIEW 4 CHEAT SHEET</h2>
+        <p class="section-desc">Quick reference summary of vocabulary & grammar.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--accent-orange); margin-bottom: 8px;">👥 People & Relationships</h3>
+        <p style="color: var(--text-muted); margin-bottom: 16px;">close friends, girlfriends/boyfriends, old friends, online friends, classmates, teammates, guests, friends of friends, parents, relatives, neighbours, acquaintances, enemies.</p>
+
+        <h3 style="color: var(--accent-gold); margin-bottom: 8px;">🤩 Extreme Adjectives</h3>
+        <p style="color: var(--text-muted); margin-bottom: 16px;">huge (very big), adult (mature), terrified (very scared), furious (very angry), fascinating (very interesting), exhausted (very tired), shocked (very surprised), awful (very bad), amazing (very good), unusual (not normal), hilarious (extremely funny).</p>
+
+        <h3 style="color: var(--accent-blue); margin-bottom: 8px;">🔵 First Conditional</h3>
+        <p style="color: var(--text-muted); margin-bottom: 16px;"><strong>If + Present Simple, Will + base verb</strong> (Real/possible future)<br><em>Unless = If not</em> (Unless I break the rules = If I don't break the rules)</p>
+
+        <h3 style="color: var(--accent-purple); margin-bottom: 8px;">🟣 Second Conditional</h3>
+        <p style="color: var(--text-muted); margin-bottom: 16px;"><strong>If + Past Simple, Would + base verb</strong> (Imaginary/unlikely situation)<br><em>If I had more time, I would join the club.</em></p>
+      </div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn btn-primary" onclick="navTo('sec-certificate')">Generate Certificate 🎓</button>
+      </div>
+    </section>
+
+    <!-- SECTION 15: CERTIFICATE -->
+    <section id="sec-certificate" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">14. CERTIFICATE OF ACHIEVEMENT</h2>
+        <p class="section-desc">Enter your name to issue your official Unit 4 certificate!</p>
+      </div>
+
+      <div class="card" style="text-align: center; max-width: 500px; margin: 0 auto 32px;">
+        <label for="student-name-input" style="font-weight: bold; display: block; margin-bottom: 8px;">Enter Student Name:</label>
+        <input type="text" id="student-name-input" placeholder="e.g. Nguyễn Văn A" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; text-align: center; font-size: 1.1rem;" oninput="updateCertName()">
+      </div>
+
+      <div class="cert-frame" id="cert-frame">
+        <div class="cert-title">CERTIFICATE OF ACHIEVEMENT</div>
+        <p style="font-size: 1.1rem; color: #475569;">This certificate is proudly presented to</p>
+        <div class="cert-name" id="cert-student-display">STUDENT NAME</div>
+        <p style="font-size: 1.1rem; color: #475569;">for successfully completing</p>
+        <h3 style="font-size: 1.5rem; color: #b45309; margin: 8px 0;">UNIT REVIEW 4</h3>
+        <p style="font-size: 1rem; color: #475569;">People, Relationships & Conditionals</p>
+        
+        <div class="cert-details">
+          <span>Score: <strong id="cert-score-val">0/50</strong></span> | 
+          <span>Percentage: <strong id="cert-pct-val">0%</strong></span> | 
+          <span>Date: <strong id="cert-date-val">2026-08-22</strong></span>
+        </div>
+
+        <div class="cert-footer">
+          <div>
+            <div style="border-bottom: 1px solid #475569; width: 160px; margin-bottom: 4px;"></div>
+            <div style="font-weight: bold; font-size: 0.95rem; color: #1e293b;">Thầy Lê Quốc Thông</div>
+            <div style="font-size: 0.8rem; color: #64748b;">Teacher</div>
+          </div>
+          <div class="cert-seal">PASS<br>VERIFIED</div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 32px;">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ PRINT CERTIFICATE</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    Bài học được thiết kế bởi <strong>Thầy Lê Quốc Thông</strong><br>
+    📞 Contact: <strong>0961 923 983</strong>
+  </footer>
+
+  <!-- INTERNAL JAVASCRIPT -->
+  <script>
+    // AUDIO SYNTHESIZER (Web Audio API)
+    let audioCtx = null;
+    let audioEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playTone(freq, type, duration) {
+      if (!audioEnabled) return;
+      initAudio();
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch(e){}
+    }
+
+    function playSuccess() {
+      playTone(523.25, 'sine', 0.15); // C5
+      setTimeout(() => playTone(659.25, 'sine', 0.25), 150); // E5
+    }
+
+    function playError() {
+      playTone(220, 'sawtooth', 0.2); // A3
+      setTimeout(() => playTone(196, 'sawtooth', 0.3), 150); // G3
+    }
+
+    function playFanfare() {
+      playTone(523.25, 'triangle', 0.15);
+      setTimeout(() => playTone(659.25, 'triangle', 0.15), 150);
+      setTimeout(() => playTone(783.99, 'triangle', 0.15), 300);
+      setTimeout(() => playTone(1046.50, 'triangle', 0.4), 450);
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      document.getElementById('audio-icon').innerText = audioEnabled ? '🔊' : '🔇';
+    }
+
+    // SPEECH SYNTHESIS
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    // GLOBAL STATE
+    let globalScore = 0;
+    let maxPossibleScore = 150;
+    let completedSectionsCount = 0;
+    const totalSectionsNum = 15;
+
+    function addScore(pts) {
+      globalScore += pts;
+      document.getElementById('nav-score').innerText = globalScore;
+      document.getElementById('cert-score-val').innerText = globalScore + ' pts';
+      const pct = Math.min(100, Math.round((globalScore / maxPossibleScore) * 100));
+      document.getElementById('cert-pct-val').innerText = pct + '%';
+    }
+
+    // NAVIGATION SYSTEM
+    function navTo(sectionId) {
+      document.querySelectorAll('.section-block').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      
+      const targetSec = document.getElementById(sectionId);
+      if(targetSec) targetSec.classList.add('active');
+
+      const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
+      const activeIdx = ['sec-intro','sec-warmup','sec-vocab1','sec-vocab-match','sec-vocab-challenge','sec-extreme','sec-picture','sec-grammar1','sec-club','sec-grammar2','sec-interview','sec-game','sec-skills','sec-assessment','sec-summary','sec-certificate'].indexOf(sectionId);
+      
+      if(activeIdx >= 0 && navBtns[activeIdx]) {
+        navBtns[activeIdx].classList.add('active');
+        const progressPct = Math.round(((activeIdx + 1) / totalSectionsNum) * 100);
+        document.getElementById('progress-fill').style.width = progressPct + '%';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // DATA DEFINITIONS
+    const vocabPositive = [
+      { word: "close friends", def: "You're really good friends.", vn: "bạn thân", ex: "An and Mai are close friends." },
+      { word: "girlfriends / boyfriends", def: "You're having a romantic relationship.", vn: "bạn gái / bạn trai", ex: "They have been boyfriends/girlfriends for a year." },
+      { word: "old friends", def: "You've known them for a long time.", vn: "bạn cũ / bạn thâm niên", ex: "We met 10 years ago, so we are old friends." },
+      { word: "online friends", def: "You met on the internet.", vn: "bạn qua mạng", ex: "I play games with my online friends." },
+      { word: "classmates", def: "They're in your class at school.", vn: "bạn cùng lớp", ex: "Minh is my classmate in 8A." },
+      { word: "team-mates", def: "They play for your team.", vn: "đồng đội", ex: "Pass the ball to your team-mates!" },
+      { word: "guests", def: "They're invited to the club by a member.", vn: "khách mời", ex: "We have three guests at our party tonight." }
+    ];
+
+    const vocabOther = [
+      { word: "friends of friends", def: "They're friends' friends.", vn: "bạn của bạn", ex: "I met them because they are friends of friends." },
+      { word: "parents", def: "Your mother and father.", vn: "cha mẹ", ex: "My parents support my studies." },
+      { word: "relatives", def: "Members of your family that don't usually live with you.", vn: "họ hàng", ex: "My relatives visit us on Tet holiday." },
+      { word: "neighbours", def: "They live near you.", vn: "hàng xóm", ex: "Our neighbours are very friendly." },
+      { word: "acquaintances", def: "You know them a little.", vn: "người quen", ex: "He is not a close friend, just an acquaintance." },
+      { word: "enemies", def: "You hate each other.", vn: "kẻ thù / đối thủ", ex: "They used to be enemies, but now they are friends." }
+    ];
+
+    const extremeAdjectivesData = [
+      { word: "huge", def: "Extremely big", vn: "khổng lồ", ex: "Harry's house is huge!" },
+      { word: "adult", def: "Fully grown / mature", vn: "trưởng thành", ex: "Although 16, he looks adult." },
+      { word: "terrified", def: "Extremely scared", vn: "cực kỳ sợ hãi", ex: "He is terrified of spiders." },
+      { word: "furious", def: "Extremely angry", vn: "cực kỳ tức giận", ex: "She was furious when I was late." },
+      { word: "fascinating", def: "Extremely interesting", vn: "cực kỳ thú vị", ex: "Her travel stories are fascinating." },
+      { word: "exhausted", def: "Extremely tired", vn: "kiệt sức", ex: "After the match, I was exhausted." },
+      { word: "shocked", def: "Extremely surprised / stunned", vn: "sửng sốt / sốc", ex: "He was shocked by the news." },
+      { word: "awful", def: "Extremely bad", vn: "tồi tệ", ex: "His joke was awful!" },
+      { word: "amazing", def: "Extremely good / wonderful", vn: "tuyệt vời", ex: "Amy has amazing white teeth." },
+      { word: "unusual", def: "Not common / special", vn: "độc đáo / khác lạ", ex: "She always wears unusual hairstyles." }
+    ];
+
+    // RENDER VOCABULARY
+    function renderVocabCards() {
+      const posGrid = document.getElementById('vocab-positive-grid');
+      posGrid.innerHTML = vocabPositive.map(item => `
+        <div class="vocab-card">
+          <div class="vocab-word">
+            ${item.word}
+            <button class="btn-speech" onclick="speakText('${item.word}')">🔊</button>
+          </div>
+          <div class="vocab-vn">${item.vn}</div>
+          <div class="vocab-def">${item.def}</div>
+          <div class="vocab-ex">${item.ex}</div>
+        </div>
+      `).join('');
+
+      const othGrid = document.getElementById('vocab-other-grid');
+      othGrid.innerHTML = vocabOther.map(item => `
+        <div class="vocab-card">
+          <div class="vocab-word">
+            ${item.word}
+            <button class="btn-speech" onclick="speakText('${item.word}')">🔊</button>
+          </div>
+          <div class="vocab-vn">${item.vn}</div>
+          <div class="vocab-def">${item.def}</div>
+          <div class="vocab-ex">${item.ex}</div>
+        </div>
+      `).join('');
+
+      const extGrid = document.getElementById('extreme-adj-grid');
+      extGrid.innerHTML = extremeAdjectivesData.map(item => `
+        <div class="vocab-card" style="border-color: var(--accent-gold);">
+          <div class="vocab-word" style="color: var(--accent-gold);">
+            ${item.word}
+            <button class="btn-speech" onclick="speakText('${item.word}')">🔊</button>
+          </div>
+          <div class="vocab-vn">${item.vn}</div>
+          <div class="vocab-def">${item.def}</div>
+          <div class="vocab-ex">${item.ex}</div>
+        </div>
+      `).join('');
+    }
+
+    // WARMUP SECTION LOGIC
+    const warmupQuestions = [
+      { q: "1. You have known this person for 10 years.", options: ["old friends", "acquaintances", "enemies"], ans: 0 },
+      { q: "2. You study in the same class at school.", options: ["neighbours", "classmates", "guests"], ans: 1 },
+      { q: "3. You play on the same football team.", options: ["team-mates", "online friends", "relatives"], ans: 0 },
+      { q: "4. You met them on the internet and talk on chat.", options: ["relatives", "online friends", "enemies"], ans: 1 },
+      { q: "5. You only know this person a little bit.", options: ["close friends", "acquaintances", "boyfriends"], ans: 1 }
+    ];
+
+    function renderWarmup() {
+      const container = document.getElementById('warmup-container');
+      container.innerHTML = warmupQuestions.map((q, idx) => `
+        <div class="card quiz-card">
+          <div class="quiz-question">${q.q}</div>
+          <div class="quiz-options">
+            ${q.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkWarmup(${idx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback-msg" id="warmup-fb-${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkWarmup(qIdx, oIdx, btn) {
+      const q = warmupQuestions[qIdx];
+      const fb = document.getElementById(`warmup-fb-${qIdx}`);
+      const parent = btn.parentElement;
+      Array.from(parent.children).forEach(b => b.disabled = true);
+
+      if (oIdx === q.ans) {
+        btn.classList.add('correct');
+        fb.innerText = "Correct! " + q.options[q.ans] + " is the right relationship.";
+        fb.className = "feedback-msg show success";
+        playSuccess();
+        addScore(10);
+      } else {
+        btn.classList.add('incorrect');
+        parent.children[q.ans].classList.add('correct');
+        fb.innerText = "Incorrect! Correct answer: " + q.options[q.ans];
+        fb.className = "feedback-msg show error";
+        playError();
+      }
+    }
+
+    // MATCHING EXERCISE LOGIC (EX 1)
+    const matchingDefsData = [
+      { id: 1, def: "1. You've known them for a long time.", ans: "old friends" },
+      { id: 2, def: "2. You're having a romantic relationship.", ans: "girlfriends/boyfriends" },
+      { id: 3, def: "3. They're members of your family that don't usually live with you.", ans: "relatives" },
+      { id: 4, def: "4. You met on the internet.", ans: "online friends" },
+      { id: 5, def: "5. You hate each other.", ans: "enemies" },
+      { id: 6, def: "6. You're really good friends.", ans: "close friends" },
+      { id: 7, def: "7. They play for your team.", ans: "team-mates" },
+      { id: 8, def: "8. They live near you.", ans: "neighbours" },
+      { id: 9, def: "9. They're in your class at school.", ans: "classmates" },
+      { id: 10, def: "10. You know them a little.", ans: "acquaintances" },
+      { id: 11, def: "11. They're invited to the club by a member.", ans: "guests" },
+      { id: 12, def: "12. They're friends' friends.", ans: "friends of friends" }
+    ];
+
+    let selectedDef = null;
+    let matchedCount = 0;
+
+    function renderMatching() {
+      const defsList = document.getElementById('match-defs');
+      const termsList = document.getElementById('match-terms');
+      matchedCount = 0;
+      selectedDef = null;
+      document.getElementById('matching-score-display').innerText = "Matched: 0 / 12";
+
+      defsList.innerHTML = matchingDefsData.map(item => `
+        <div class="match-item" id="m-def-${item.id}" onclick="selectDef(${item.id})">${item.def}</div>
+      `).join('');
+
+      // Shuffle terms
+      const terms = matchingDefsData.map(i => i.ans).sort(() => Math.random() - 0.5);
+      termsList.innerHTML = terms.map((t, idx) => `
+        <div class="match-item" id="m-term-${idx}" onclick="selectTerm('${t}', this)">${t}</div>
+      `).join('');
+    }
+
+    function selectDef(id) {
+      document.querySelectorAll('#match-defs .match-item').forEach(e => e.classList.remove('selected'));
+      const el = document.getElementById(`m-def-${id}`);
+      if(el.classList.contains('correct')) return;
+      selectedDef = matchingDefsData.find(i => i.id === id);
+      el.classList.add('selected');
+      playTone(400, 'sine', 0.05);
+    }
+
+    function selectTerm(termStr, termEl) {
+      if(!selectedDef || termEl.classList.contains('correct')) return;
+
+      const defEl = document.getElementById(`m-def-${selectedDef.id}`);
+
+      if(selectedDef.ans === termStr) {
+        defEl.className = 'match-item correct';
+        termEl.className = 'match-item correct';
+        defEl.innerText += ` ➔ [${termStr}]`;
+        playSuccess();
+        matchedCount++;
+        addScore(10);
+        document.getElementById('matching-score-display').innerText = `Matched: ${matchedCount} / 12`;
+      } else {
+        termEl.classList.add('incorrect');
+        playError();
+        setTimeout(() => termEl.classList.remove('incorrect'), 800);
+      }
+      selectedDef = null;
+      document.querySelectorAll('#match-defs .match-item').forEach(e => e.classList.remove('selected'));
+    }
+
+    function resetMatching() {
+      renderMatching();
+    }
+
+    // SITUATION QUIZ LOGIC
+    const situationQuestions = [
+      { q: "Tom is in your English class. What is Tom?", opts: ["neighbour", "classmate", "acquaintance", "enemy"], ans: 1 },
+      { q: "You play basketball together every Saturday in the city league.", opts: ["team-mates", "guests", "relatives", "parents"], ans: 0 },
+      { q: "You don't know her well, but you say 'Hello' when you pass her street.", opts: ["close friend", "acquaintance", "online friend", "girlfriend"], ans: 1 },
+      { q: "Your aunt and cousins live in another city. What are they?", opts: ["relatives", "classmates", "enemies", "guests"], ans: 0 },
+      { q: "You invited Nam to join your club tonight. Nam is a...", opts: ["guest", "enemy", "parent", "neighbour"], ans: 0 },
+      { q: "Linh is your friend's friend. You met her at a party.", opts: ["friend of a friend", "classmate", "relative", "team-mate"], ans: 0 },
+      { q: "You and Minh have been best friends since kindergarten.", opts: ["old friends", "enemies", "acquaintances", "guests"], ans: 0 },
+      { q: "Two people who dislike each other intensely are...", opts: ["close friends", "enemies", "team-mates", "relatives"], ans: 1 }
+    ];
+
+    function renderSituationQuiz() {
+      const container = document.getElementById('situation-quiz-container');
+      container.innerHTML = situationQuestions.map((q, idx) => `
+        <div class="card quiz-card">
+          <div class="quiz-question">${idx+1}. ${q.q}</div>
+          <div class="quiz-options">
+            ${q.opts.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkSituation(${idx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback-msg" id="sit-fb-${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkSituation(qIdx, oIdx, btn) {
+      const q = situationQuestions[qIdx];
+      const fb = document.getElementById(`sit-fb-${qIdx}`);
+      const parent = btn.parentElement;
+      Array.from(parent.children).forEach(b => b.disabled = true);
+
+      if (oIdx === q.ans) {
+        btn.classList.add('correct');
+        fb.innerText = "Correct!";
+        fb.className = "feedback-msg show success";
+        playSuccess();
+        addScore(10);
+      } else {
+        btn.classList.add('incorrect');
+        parent.children[q.ans].classList.add('correct');
+        fb.innerText = "Incorrect! Correct answer: " + q.opts[q.ans];
+        fb.className = "feedback-msg show error";
+        playError();
+      }
+    }
+
+    // SPEAKING PROMPT GENERATOR
+    const speakingPrompts = [
+      "Who is your closest friend? Tell me about them!",
+      "Do you have any online friends? Where are they from?",
+      "Who are your oldest friends? How long have you known them?",
+      "Tell me about your team-mates or classmates!",
+      "Who lives near your house? Describe your neighbours!"
+    ];
+
+    let currentPromptIdx = 0;
+    function generateSpeakingPrompt() {
+      currentPromptIdx = (currentPromptIdx + 1) % speakingPrompts.length;
+      document.getElementById('speaking-prompt-box').innerText = `"${speakingPrompts[currentPromptIdx]}"`;
+    }
+
+    function speakPromptModelAnswer() {
+      const prompt = speakingPrompts[currentPromptIdx];
+      const model = "My closest friend is Nam. We have known each other for five years and we study in the same class.";
+      speakText(model);
+    }
+
+    let speakTimerInterval = null;
+    function startSpeakingTimer() {
+      let t = 30;
+      document.getElementById('speak-timer').innerText = t;
+      clearInterval(speakTimerInterval);
+      speakTimerInterval = setInterval(() => {
+        t--;
+        document.getElementById('speak-timer').innerText = t;
+        if(t <= 0) {
+          clearInterval(speakTimerInterval);
+          playFanfare();
+        }
+      }, 1000);
+    }
+
+    // EXTREME ADJECTIVES QUIZ LOGIC
+    const extremeQuizQuestions = [
+      { q: "I was ______ when I saw the huge spider in my room!", opts: ["fascinated", "terrified", "hilarious", "unusual"], ans: 1 },
+      { q: "His jokes were so ______ that everyone couldn't stop laughing!", opts: ["awful", "furious", "hilarious", "adult"], ans: 2 },
+      { q: "She was ______ when he forgot her birthday.", opts: ["furious", "amazing", "adult", "huge"], ans: 0 },
+      { q: "After running 10 kilometres, the players were completely ______.", opts: ["shocked", "exhausted", "unusual", "fascinating"], ans: 1 },
+      { q: "The documentary about space was absolutely ______.", opts: ["terrified", "fascinating", "awful", "furious"], ans: 1 },
+      { q: "We were ______ when we heard the unexpected good news!", opts: ["shocked", "adult", "huge", "exhausted"], ans: 0 },
+      { q: "The concert was terrible; the singer sounded ______.", opts: ["amazing", "awful", "fascinating", "hilarious"], ans: 1 },
+      { q: "She loves wearing bright, ______ hairstyles to school.", opts: ["terrified", "furious", "unusual", "exhausted"], ans: 2 }
+    ];
+
+    function renderExtremeQuiz() {
+      const container = document.getElementById('extreme-quiz-container');
+      container.innerHTML = extremeQuizQuestions.map((q, idx) => `
+        <div class="card quiz-card">
+          <div class="quiz-question">${idx+1}. ${q.q}</div>
+          <div class="quiz-options">
+            ${q.opts.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkExtremeQuiz(${idx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback-msg" id="ext-fb-${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkExtremeQuiz(qIdx, oIdx, btn) {
+      const q = extremeQuizQuestions[qIdx];
+      const fb = document.getElementById(`ext-fb-${qIdx}`);
+      const parent = btn.parentElement;
+      Array.from(parent.children).forEach(b => b.disabled = true);
+
+      if (oIdx === q.ans) {
+        btn.classList.add('correct');
+        fb.innerText = "Correct!";
+        fb.className = "feedback-msg show success";
+        playSuccess();
+        addScore(10);
+      } else {
+        btn.classList.add('incorrect');
+        parent.children[q.ans].classList.add('correct');
+        fb.innerText = "Incorrect! Correct answer: " + q.opts[q.ans];
+        fb.className = "feedback-msg show error";
+        playError();
+      }
+    }
+
+    // PICTURE EX 2 CHECKING
+    function copyChip(chipEl) {
+      speakText(chipEl.innerText);
+    }
+
+    function checkEx2Gaps() {
+      const inputs = document.querySelectorAll('#sec-picture .gap-input');
+      let score = 0;
+      inputs.forEach(inp => {
+        const val = inp.value.trim().toLowerCase();
+        const ans = inp.getAttribute('data-ans').toLowerCase();
+        if (val === ans) {
+          inp.className = 'gap-input correct';
+          score++;
+        } else {
+          inp.className = 'gap-input incorrect';
+        }
+      });
+      document.getElementById('ex2-feedback').innerText = `Score: ${score} / 10`;
+      if (score === 10) {
+        playFanfare();
+        addScore(20);
+      } else {
+        playTone(300, 'sine', 0.2);
+      }
+    }
+
+    // FIRST CONDITIONAL CONTROLLED PRACTICE
+    const g1PracticeData = [
+      { q: "1. If I ______ a member of the VIP club, I will follow all the rules.", opts: ["become", "became", "will become"], ans: 0 },
+      { q: "2. If you help me with my homework, I ______ help you.", opts: ["will", "would", "did"], ans: 0 },
+      { q: "3. ______ you study hard, you won't pass the exam.", opts: ["If", "Unless", "Would"], ans: 1 },
+      { q: "4. Error correction: 'If I will become a member, I will repeat nothing.' ➔ Correct verb:", opts: ["became", "become", "becomes"], ans: 1 },
+      { q: "5. I will bring a friend if another member ______ them.", opts: ["wants", "wanted", "will want"], ans: 0 },
+      { q: "6. ______ I break the rules, I will stay in the club for life.", opts: ["If", "Unless", "Because"], ans: 1 },
+      { q: "7. If he ______ early, we will play football together.", opts: ["arrives", "arrived", "will arrive"], ans: 0 },
+      { q: "8. Unless she ______, she will be late for school.", opts: ["hurries", "hurried", "will hurry"], ans: 0 }
+    ];
+
+    function renderG1Practice() {
+      const container = document.getElementById('g1-practice-container');
+      container.innerHTML = g1PracticeData.map((q, idx) => `
+        <div class="card quiz-card">
+          <div class="quiz-question">${q.q}</div>
+          <div class="quiz-options">
+            ${q.opts.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkG1(${idx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback-msg" id="g1-fb-${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkG1(qIdx, oIdx, btn) {
+      const q = g1PracticeData[qIdx];
+      const fb = document.getElementById(`g1-fb-${qIdx}`);
+      const parent = btn.parentElement;
+      Array.from(parent.children).forEach(b => b.disabled = true);
+
+      if (oIdx === q.ans) {
+        btn.classList.add('correct');
+        fb.innerText = "Correct!";
+        fb.className = "feedback-msg show success";
+        playSuccess();
+        addScore(10);
+      } else {
+        btn.classList.add('incorrect');
+        parent.children[q.ans].classList.add('correct');
+        fb.innerText = "Incorrect! Correct answer: " + q.opts[q.ans];
+        fb.className = "feedback-msg show error";
+        playError();
+      }
+    }
+
+    // EX3 RULES CHECKING
+    function checkEx3Rules() {
+      const g1 = document.getElementById('ex3-1').value.trim().toLowerCase();
+      const g2 = document.getElementById('ex3-2').value.trim().toLowerCase();
+      const g3 = document.getElementById('ex3-3').value.trim().toLowerCase();
+      const g4 = document.getElementById('ex3-4').value.trim().toLowerCase();
+      const g5 = document.getElementById('ex3-5').value.trim().toLowerCase();
+      const g6 = document.getElementById('ex3-6').value.trim().toLowerCase();
+
+      let correct = 0;
+      if (g1 === 'become') correct++;
+      if (g2 === "won't repeat" || g2 === "will not repeat") correct++;
+      if (g3 === "won't bring" || g3 === "will not bring") correct++;
+      if (g4 === "doesn't want" || g4 === "does not want") correct++;
+      if (g5 === 'break') correct++;
+      if (g6 === 'will be') correct++;
+
+      const res = document.getElementById('ex3-badge-result');
+      if (correct === 6) {
+        res.innerHTML = "🎉 VIP MEMBERSHIP UNLOCKED! (6/6 Correct)";
+        res.style.color = "var(--accent-green)";
+        playFanfare();
+        addScore(30);
+      } else {
+        res.innerHTML = `⚠️ Rules Completed: ${correct}/6. Keep checking your verbs!`;
+        res.style.color = "var(--accent-orange)";
+        playError();
+      }
+    }
+
+    // SECOND CONDITIONAL CONTROLLED PRACTICE
+    const g2PracticeData = [
+      { q: "1. If I were you, I ______ apologise to him.", opts: ["will", "would", "am"], ans: 1 },
+      { q: "2. If I had more free time, I ______ travel around the world.", opts: ["will", "would", "can"], ans: 1 },
+      { q: "3. If she ______ harder, she would pass all her exams.", opts: ["studied", "studies", "will study"], ans: 0 },
+      { q: "4. Sentence Builder: Choose the correct sentence order:", opts: ["If I had more free time, I would exercise.", "If I would have free time, I had exercise.", "I exercise if I had more free time."], ans: 0 },
+      { q: "5. What would you do if you ______ a million dollars?", opts: ["find", "found", "would find"], ans: 1 },
+      { q: "6. Error Correction: 'If I would have time, I would help you.' ➔ Correct verb:", opts: ["had", "have", "will have"], ans: 0 },
+      { q: "7. If he asked me to join the team, I ______ say yes.", opts: ["will", "would", "did"], ans: 1 },
+      { q: "8. Unless they invited me, I ______ go to the party.", opts: ["won't", "wouldn't", "don't"], ans: 1 }
+    ];
+
+    function renderG2Practice() {
+      const container = document.getElementById('g2-practice-container');
+      container.innerHTML = g2PracticeData.map((q, idx) => `
+        <div class="card quiz-card">
+          <div class="quiz-question">${q.q}</div>
+          <div class="quiz-options">
+            ${q.opts.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkG2(${idx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback-msg" id="g2-fb-${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkG2(qIdx, oIdx, btn) {
+      const q = g2PracticeData[qIdx];
+      const fb = document.getElementById(`g2-fb-${qIdx}`);
+      const parent = btn.parentElement;
+      Array.from(parent.children).forEach(b => b.disabled = true);
+
+      if (oIdx === q.ans) {
+        btn.classList.add('correct');
+        fb.innerText = "Correct!";
+        fb.className = "feedback-msg show success";
+        playSuccess();
+        addScore(10);
+      } else {
+        btn.classList.add('incorrect');
+        parent.children[q.ans].classList.add('correct');
+        fb.innerText = "Incorrect! Correct answer: " + q.opts[q.ans];
+        fb.className = "feedback-msg show error";
+        playError();
+      }
+    }
+
+    // DIALOGUE INTERVIEW EX 4 LOGIC
+    const dialogueLines = [
+      { speaker: "Erin", text: "If someone (1) <select id='d-1'><option value='asked'>asked</option><option value='would ask'>would ask</option></select> you about the club, what would you say?", ans: "asked" },
+      { speaker: "Matt", text: "I (2) <select id='d-2'><option value='said'>said</option><option value=\"'d say\">'d say</option></select> that the club's activities were secret.", ans: "'d say" },
+      { speaker: "Erin", text: "OK. And what (3) <select id='d-3'><option value='did'>did</option><option value='would'>would</option></select> you do if a friend of yours (4) <select id='d-4'><option value='wanted'>wanted</option><option value='would want'>would want</option></select> to come to the club?", ans: "would", ans2: "wanted" },
+      { speaker: "Matt", text: "I (5) <select id='d-5'><option value=\"didn't\">didn't</option><option value=\"wouldn't\">wouldn't</option></select> bring them unless the other members (6) <select id='d-6'><option value='gave'>gave</option><option value='would give'>would give</option></select> me permission first.", ans: "wouldn't", ans2: "gave" },
+      { speaker: "Erin", text: "Good. And what if another member needed help?" },
+      { speaker: "Matt", text: "I'd help them. And if I (7) <select id='d-7'><option value=\"couldn't\">couldn't</option><option value=\"wouldn't\">wouldn't</option></select> help, I (8) <select id='d-8'><option value='found'>found</option><option value=\"'d find\">'d find</option></select> someone who could.", ans: "couldn't", ans2: "'d find" },
+      { speaker: "Erin", text: "Excellent! Welcome to the club!" }
+    ];
+
+    function renderDialogue() {
+      const container = document.getElementById('dialogue-container');
+      container.innerHTML = dialogueLines.map(line => `
+        <div class="dialogue-line">
+          <span class="speaker-tag ${line.speaker === 'Erin' ? 'speaker-erin' : 'speaker-matt'}">${line.speaker}</span>
+          <div style="font-size: 1.05rem;">${line.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function checkEx4Dialogue() {
+      let score = 0;
+      const keyMap = { 'd-1': 'asked', 'd-2': "'d say", 'd-3': 'would', 'd-4': 'wanted', 'd-5': "wouldn't", 'd-6': 'gave', 'd-7': "couldn't", 'd-8': "'d find" };
+      
+      for(let id in keyMap) {
+        const el = document.getElementById(id);
+        if(el && el.value === keyMap[id]) {
+          score += 2;
+          el.style.borderColor = "var(--accent-green)";
+        } else if(el) {
+          el.style.borderColor = "var(--accent-red)";
+        }
+      }
+
+      document.getElementById('ex4-feedback').innerText = `Dialogue Score: ${score} / 16`;
+      if(score === 16) {
+        playFanfare();
+        addScore(30);
+      } else {
+        playTone(350, 'sine', 0.2);
+      }
+    }
+
+    // WHAT WOULD YOU DO SPEAKING GAME
+    const whatWouldQuestions = [
+      "If you could travel anywhere in the world, where would you go?",
+      "If you had a million dollars, what would you buy first?",
+      "If you could meet any famous celebrity, who would you choose?",
+      "If you were invisible for one day, what would you do?",
+      "If you had an extra free day every week, how would you spend it?"
+    ];
+    let whatIdx = 0;
+
+    function nextWhatWouldQuestion() {
+      whatIdx = (whatIdx + 1) % whatWouldQuestions.length;
+      document.getElementById('what-would-box').innerText = `"${whatWouldQuestions[whatIdx]}"`;
+    }
+
+    function speakWhatWouldModel() {
+      const model = "If I had a million dollars, I would buy a big house and travel around Europe with my close friends.";
+      speakText(model);
+    }
+
+    // JEOPARDY MIXED REVIEW GAME LOGIC
+    const jeopardyData = [
+      { cat: "👥 Relationships", val: 100, q: "What do you call members of your family who don't usually live with you?", opts: ["relatives", "neighbours", "guests"], ans: 0 },
+      { cat: "👥 Relationships", val: 200, q: "Someone you met on the internet is an ______.", opts: ["online friend", "enemy", "old friend"], ans: 0 },
+      { cat: "👥 Relationships", val: 300, q: "You know them a little, but they aren't close friends. They are ______.", opts: ["acquaintances", "team-mates", "boyfriends"], ans: 0 },
+
+      { cat: "🤩 Extreme Adj", val: 100, q: "Extreme adjective for 'very tired':", opts: ["exhausted", "furious", "terrified"], ans: 0 },
+      { cat: "🤩 Extreme Adj", val: 200, q: "Extreme adjective for 'very scared':", opts: ["terrified", "shocked", "awful"], ans: 0 },
+      { cat: "🤩 Extreme Adj", val: 300, q: "Extreme adjective for 'very interesting':", opts: ["fascinating", "unusual", "amazing"], ans: 0 },
+
+      { cat: "🔵 1st Conditional", val: 100, q: "If I (become) a member, I ______ the rules.", opts: ["will follow", "would follow", "followed"], ans: 0 },
+      { cat: "🔵 1st Conditional", val: 200, q: "'Unless' means:", opts: ["If ... not", "If ... always", "Because"], ans: 0 },
+      { cat: "🔵 1st Conditional", val: 300, q: "Unless she (hurry), she will be late.", opts: ["hurries", "will hurry", "hurried"], ans: 0 },
+
+      { cat: "🟣 2nd Conditional", val: 100, q: "If I (have) more free time, I would join the club.", opts: ["had", "have", "will have"], ans: 0 },
+      { cat: "🟣 2nd Conditional", val: 200, q: "What would you do if a friend (want) to join?", opts: ["wanted", "wants", "will want"], ans: 0 },
+      { cat: "🟣 2nd Conditional", val: 300, q: "If I were you, I ______ say yes.", opts: ["would", "will", "did"], ans: 0 }
+    ];
+
+    function renderJeopardyBoard() {
+      const board = document.getElementById('j-board');
+      board.innerHTML = jeopardyData.map((item, idx) => `
+        <div class="j-card" id="j-card-${idx}" onclick="openJeopardyModal(${idx})">
+          ${item.val}
+        </div>
+      `).join('');
+    }
+
+    function openJeopardyModal(idx) {
+      const item = jeopardyData[idx];
+      const modal = document.getElementById('j-question-modal');
+      const content = document.getElementById('j-modal-content');
+
+      content.innerHTML = `
+        <h3 style="color: var(--accent-gold); margin-bottom: 12px;">${item.cat} - ${item.val} Points</h3>
+        <p style="font-size: 1.2rem; margin-bottom: 20px;">${item.q}</p>
+        <div class="quiz-options">
+          ${item.opts.map((opt, oIdx) => `
+            <button class="option-btn" onclick="answerJeopardy(${idx}, ${oIdx})">${opt}</button>
+          `).join('')}
+        </div>
+      `;
+      modal.style.display = 'flex';
+    }
+
+    function answerJeopardy(idx, oIdx) {
+      const item = jeopardyData[idx];
+      const card = document.getElementById(`j-card-${idx}`);
+      const modal = document.getElementById('j-question-modal');
+
+      modal.style.display = 'none';
+      card.classList.add('completed');
+
+      if (oIdx === item.ans) {
+        playSuccess();
+        addScore(item.val);
+        alert(`🎉 Correct! You won ${item.val} points!`);
+      } else {
+        playError();
+        alert(`❌ Incorrect! The correct answer was: ${item.opts[item.ans]}`);
+      }
+    }
+
+    // SKILLS CHECK LOGIC
+    const skillsCheckItems = [
+      "I can recognise examples.",
+      "I can use stress and intonation to help me understand.",
+      "I can decide what's important to me.",
+      "I can make and react to requests.",
+      "I can use a dictionary."
+    ];
+
+    function renderSkillsCheck() {
+      const tbody = document.getElementById('skills-check-tbody');
+      tbody.innerHTML = skillsCheckItems.map((item, idx) => `
+        <tr>
+          <td><strong>${item}</strong></td>
+          <td><input type="radio" name="skill-${idx}" value="3" checked> ✓✓✓ No problem!</td>
+          <td><input type="radio" name="skill-${idx}" value="2"> ✓✓ Need a bit of help</td>
+          <td><input type="radio" name="skill-${idx}" value="1"> ✓ Need a lot of help</td>
+        </tr>
+      `).join('');
+    }
+
+    function evaluateSkillsProfile() {
+      let total = 0;
+      for(let i=0; i<skillsCheckItems.length; i++) {
+        const selected = document.querySelector(`input[name="skill-${i}"]:checked`);
+        if(selected) total += parseInt(selected.value);
+      }
+
+      const output = document.getElementById('skills-profile-output');
+      if(total >= 13) {
+        output.innerText = "🌟 Excellent! You have mastered Unit 4 skills!";
+        output.style.color = "var(--accent-green)";
+      } else if(total >= 9) {
+        output.innerText = "👍 Good job! Keep practicing your skills.";
+        output.style.color = "var(--accent-gold)";
+      } else {
+        output.innerText = "💪 Keep trying! Review vocabulary and grammar again.";
+        output.style.color = "var(--accent-orange)";
+      }
+      playSuccess();
+    }
+
+    // FINAL ASSESSMENT (20 QUESTIONS)
+    const finalAssessmentQuestions = [
+      // 5 Relationships
+      { q: "1. You met on the internet.", opts: ["online friends", "relatives", "enemies"], ans: 0 },
+      { q: "2. They play for your team.", opts: ["team-mates", "neighbours", "guests"], ans: 0 },
+      { q: "3. Members of your family who don't live with you.", opts: ["relatives", "classmates", "acquaintances"], ans: 0 },
+      { q: "4. You know them a little.", opts: ["acquaintances", "close friends", "enemies"], ans: 0 },
+      { q: "5. You hate each other.", opts: ["enemies", "boyfriends", "old friends"], ans: 0 },
+      // 5 Extreme Adjectives
+      { q: "6. Harry is ______ of Farah (extremely scared).", opts: ["terrified", "furious", "adult"], ans: 0 },
+      { q: "7. Farah gets ______ when he doesn't listen.", opts: ["furious", "huge", "shocked"], ans: 0 },
+      { q: "8. Eric is ______ from laughing so much.", opts: ["exhausted", "unusual", "amazing"], ans: 0 },
+      { q: "9. Amy has ______ white teeth.", opts: ["amazing", "awful", "terrified"], ans: 0 },
+      { q: "10. She always wears ______ hairstyles.", opts: ["unusual", "furious", "adult"], ans: 0 },
+      // 5 First Conditional
+      { q: "11. If I ______ a member, I will help.", opts: ["become", "became", "will become"], ans: 0 },
+      { q: "12. I won't repeat what I hear if I ______ the rules.", opts: ["follow", "followed", "will follow"], ans: 0 },
+      { q: "13. ______ I break the rules, I will stay in the club.", opts: ["Unless", "If", "Because"], ans: 0 },
+      { q: "14. If you help me, I ______ help you.", opts: ["will", "would", "did"], ans: 0 },
+      { q: "15. I won't bring a friend unless other members ______ permission.", opts: ["give", "gave", "will give"], ans: 0 },
+      // 5 Second Conditional
+      { q: "16. If someone asked you, what ______ you say?", opts: ["would", "will", "did"], ans: 0 },
+      { q: "17. If I had more time, I ______ join the club.", opts: ["would", "will", "can"], ans: 0 },
+      { q: "18. What would you do if a friend ______ to come?", opts: ["wanted", "wants", "will want"], ans: 0 },
+      { q: "19. If I were you, I ______ apologise.", opts: ["would", "will", "am"], ans: 0 },
+      { q: "20. If I couldn't help, I ______ find someone who could.", opts: ["would", "will", "did"], ans: 0 }
+    ];
+
+    function renderAssessment() {
+      const container = document.getElementById('assessment-container');
+      container.innerHTML = finalAssessmentQuestions.map((q, idx) => `
+        <div class="card quiz-card">
+          <div class="quiz-question">${q.q}</div>
+          <div class="quiz-options">
+            ${q.opts.map((opt, oIdx) => `
+              <button class="option-btn" id="asst-btn-${idx}-${oIdx}" onclick="selectAssessmentOpt(${idx}, ${oIdx})">${opt}</button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const userAssessmentAnswers = {};
+
+    function selectAssessmentOpt(qIdx, oIdx) {
+      userAssessmentAnswers[qIdx] = oIdx;
+      const opts = document.querySelectorAll(`[id^='asst-btn-${qIdx}-']`);
+      opts.forEach((btn, i) => {
+        if(i === oIdx) btn.style.borderColor = "var(--accent-gold)";
+        else btn.style.borderColor = "#334155";
+      });
+      playTone(450, 'sine', 0.05);
+    }
+
+    function submitFinalAssessment() {
+      let score = 0;
+      finalAssessmentQuestions.forEach((q, idx) => {
+        if(userAssessmentAnswers[idx] === q.ans) {
+          score++;
+        }
+      });
+
+      const pct = Math.round((score / 20) * 100);
+      const res = document.getElementById('assessment-results');
+
+      let levelStr = "";
+      if (pct >= 90) levelStr = "🏆 Excellent! Mastered Unit 4!";
+      else if (pct >= 75) levelStr = "⭐ Great job! Very strong performance.";
+      else if (pct >= 60) levelStr = "👍 Good effort! Keep practising.";
+      else levelStr = "💪 Let's review and try again!";
+
+      res.innerHTML = `
+        <div class="card" style="border-color: var(--accent-gold); text-align: center;">
+          <h3 style="font-size: 1.8rem; color: var(--accent-gold); margin-bottom: 8px;">Final Score: ${score} / 20 (${pct}%)</h3>
+          <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 16px;">${levelStr}</p>
+          <button class="btn btn-secondary" onclick="renderAssessment()">🔄 RETRY TEST</button>
+        </div>
+      `;
+
+      playFanfare();
+      addScore(score * 5);
+    }
+
+    function updateCertName() {
+      const val = document.getElementById('student-name-input').value.trim();
+      document.getElementById('cert-student-display').innerText = val || "STUDENT NAME";
+    }
+
+    // INITIALIZATION ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      renderVocabCards();
+      renderWarmup();
+      renderMatching();
+      renderSituationQuiz();
+      renderExtremeQuiz();
+      renderG1Practice();
+      renderG2Practice();
+      renderDialogue();
+      renderJeopardyBoard();
+      renderSkillsCheck();
+      renderAssessment();
+
+      // Set Date
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('cert-date-val').innerText = today;
+    });
+  </script>
+</body>
+</html>
